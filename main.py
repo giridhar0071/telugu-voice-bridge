@@ -24,7 +24,7 @@ async def tts(request: Request):
     payload = {
         "inputs": [text],
         "target_language_code": "te-IN",
-        "speaker": "anushka",
+        "speaker": "vidya",
         "model": "bulbul:v2",
         "pitch": 0,
         "pace": 0.85,
