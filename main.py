@@ -36,13 +36,11 @@ async def tts(request: Request):
     logger.info(f"Generating TTS for: {text[:80]}")
     
     payload = {
-        "inputs": [text],
+        "text": text,
         "target_language_code": "te-IN",
-        "speaker": "manisha",
-        "model": "bulbul:v2",
-        "pitch": 0,
-        "pace": 0.9,
-        "loudness": 1.2,
+        "speaker": "shruti",
+        "model": "bulbul:v3",
+        "pace": 1.0,
         "speech_sample_rate": 22050,
         "enable_preprocessing": True
     }
