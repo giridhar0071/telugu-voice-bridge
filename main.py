@@ -27,9 +27,9 @@ async def tts(request: Request):
         "speaker": "anushka",
         "model": "bulbul:v2",
         "pitch": 0,
-        "pace": 1.0,
+        "pace": 0.85,
         "loudness": 1.2,
-        "speech_sample_rate": 8000,
+        "speech_sample_rate": 22050,
         "enable_preprocessing": True
     }
     
