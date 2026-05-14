@@ -25,7 +25,7 @@ async def tts(request: Request):
         "inputs": [text],
         "target_language_code": "te-IN",
         "speaker": "shruti",
-        "model": "bulbul:v3",
+        "model": "bulbul:v2",
         "pitch": 0,
         "pace": 0.85,
         "loudness": 1.2,
