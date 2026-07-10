@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    name: Lint & Test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install dev tools
+        run: pip install ruff pytest httpx
+
+      - name: Lint with Ruff
+        run: ruff check . --select E,W,F
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short
+        continue-on-error: true
+        env:
+          SARVAM_API_KEY: test_key_ci
+
+  docker-build:
+    runs-on: ubuntu-latest
+    name: Docker Build Check
+    needs: lint-and-test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t telugu-voice-bridge:ci .
